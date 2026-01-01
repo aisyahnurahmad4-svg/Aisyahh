@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Resolusi 2026 – Digital Journal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#f5f5f3;
+  overflow:hidden;
+}
+
+.slider{
+  display:flex;
+  width:100vw;
+  height:100vh;
+  transition:transform .4s ease;
+}
+
+.page{
+  min-width:100vw;
+  padding:70px 30px;
+  box-sizing:border-box;
+}
+
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+.cover{
+  text-align:center;
+  margin-top:120px;
+}
+
+.cover h1{font-size:36px}
+.cover p{color:#666}
+.goodluck{font-size:24px;margin-top:60px}
+
+.question-number{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#888;
+}
+
+.question{
+  font-size:24px;
+  margin:20px 0;
+}
+
+textarea{
+  width:100%;
+  min-height:260px;
+  border:1px solid #ccc;
+  border-radius:12px;
+  padding:20px;
+  font-size:15px;
+  font-family:'Inter',sans-serif;
+  resize:none;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#999;
+}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  color:#777;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+<!-- COVER -->
+<div class="page cover">
+  <h1>Haii,, Pesan ku untuk ais</h1>
+  <p>tahun 2026</p>
+  <div class="goodluck">Goodluck 😍</div>
+</div>
+
+</div>
+
+<script>
+const questions = [
+ "Jika 2026 berjalan ideal, aku ingin menjadi pribadi seperti apa di akhir tahun ini?",
+ "Nilai hidup apa yang ingin aku pegang teguh sepanjang 2026?",
+ "Hal apa yang ingin aku prioritaskan dan apa yang harus aku kurangi?",
+ "Tiga tujuan terpenting apa yang ingin aku capai tahun ini?",
+ "Skill atau kemampuan apa yang wajib aku tingkatkan?",
+ "Kebiasaan buruk apa yang harus aku hentikan?",
+ "Rutinitas kecil apa yang akan mengubah hidupku jika konsisten?",
+ "Bagaimana caraku menjaga kesehatan mental dan emosional?",
+ "Hubungan apa yang ingin aku rawat lebih serius?",
+ "Pesan apa yang ingin aku sampaikan untuk diriku di akhir 2026?"
+];
+
+let answers = JSON.parse(localStorage.getItem("answers2026")) || [];
+
+const slider = document.getElementById("slider");
+
+// BUAT HALAMAN PERTANYAAN
+questions.forEach((q,i)=>{
+  const page=document.createElement("div");
+  page.className="page";
+  page.innerHTML=`
+    <div class="question-number">PERTANYAAN ${i+1}</div>
+    <div class="question">${q}</div>
+    <textarea placeholder="Tulis jawabanmu di sini...">${answers[i]||""}</textarea>
+  `;
+  page.querySelector("textarea").addEventListener("input",e=>{
+    answers[i]=e.target.value;
+    localStorage.setItem("answers2026",JSON.stringify(answers));
+  });
+  slider.appendChild(page);
+});
+
+// SLIDE CONTROL
+let current=0;
+let startX=0;
+
+document.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50 && current<questions.length){
+    current++;
+  }else if(endX-startX>50 && current>0){
+    current--;
+  }
+  slider.style.transform=`translateX(-${current*100}vw)`;
+});
+</script>
+
+</body>
+</html>
